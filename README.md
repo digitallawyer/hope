@@ -14,6 +14,10 @@ Copy a line in `headlines.js` and change it. The cover lays itself out again.
 
 Headlines are quoted as published and link to the original. The short notes are our own words.
 
+## After any change
+
+Raise the `?v=` number on the three file links in `index.html`, so returning visitors get the new files straight away.
+
 ## Run it locally
 
     python3 -m http.server
