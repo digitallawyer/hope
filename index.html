@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hope</title>
+<meta name="description" content="A magazine cover made of good news. Real headlines from 2026, gathered in one place. Zoom in to read them.">
+<meta property="og:title" content="Hope">
+<meta property="og:description" content="A magazine cover made of good news from 2026. Zoom in to read it.">
+<meta property="og:image" content="https://digitallawyer.github.io/hope/cover.png">
+<meta name="theme-color" content="#d6e8ff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23ee3a1f'/><rect x='4' y='4' width='24' height='24' fill='%234a97f5'/><circle cx='16' cy='18' r='8' fill='%23ffd34d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=League+Gothic&family=Libre+Franklin:wght@500;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Zilla+Slab:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Magazine cover. Scroll or pinch to zoom, drag to move.">
+  <div id="cover">
+    <div id="picture"></div>
+    <header>
+      <p id="dateline"></p>
+      <h1>HOPE</h1>
+    </header>
+    <div id="clips"></div>
+    <div id="border"></div>
+  </div>
+</main>
+<nav aria-label="Cover controls">
+  <button id="out" aria-label="Zoom out">−</button>
+  <button id="in" aria-label="Zoom in">+</button>
+  <button id="whole">Whole cover</button>
+  <button id="random">Show me one</button>
+</nav>
+<p id="hint">Zoom in. The picture is made of good news.</p>
+<noscript><p class="noscript">This cover is drawn with JavaScript. Turn it on to read the headlines.</p></noscript>
+<script src="headlines.js"></script>
+<script src="cover.js"></script>
+</body>
+</html>
