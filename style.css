@@ -1,7 +1,7 @@
 :root {
   --ink: #15122b;
   --frame: #ee3a1f;
-  --day: #d6e8ff;
+  --day: #cfe4ff;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--day); color: var(--ink); overscroll-behavior: none; }
@@ -11,20 +11,29 @@ body { font-family: "Libre Franklin", system-ui, sans-serif; }
 #stage.dragging { cursor: grabbing; }
 
 /* The cover is laid out at 4800 x 6400 and scaled, so type stays sharp at any zoom. */
-#cover { position: absolute; left: 0; top: 0; width: 4800px; height: 6400px; transform-origin: 0 0; visibility: hidden; box-shadow: 0 60px 240px rgba(20, 40, 110, .35); }
+#cover { position: absolute; left: 0; top: 0; width: 4800px; height: 6400px; transform-origin: 0 0; visibility: hidden; }
 #cover.ready { visibility: visible; }
+/* The same sun, spilling past the frame. Its rays line up with the ones on the cover. */
+#glow { position: absolute; left: -17600px; top: -11230px; width: 40000px; height: 30000px; pointer-events: none; background:
+  repeating-conic-gradient(from 3deg at 20000px 15000px, transparent 0, rgba(255, 255, 255, .34) 2.4deg 3.8deg, transparent 6.6deg 15deg),
+  radial-gradient(circle at 20000px 15000px, #ffe3a3 1900px, #ffd9b8 2700px, #f3d9e6 3600px, #cfe0fb 5000px, #a9cffc 7600px, #8fc0fb 10000px); }
 /* One sunrise, shared by every clipping lying on it. */
-#picture { position: absolute; inset: 0; background:
+#picture { position: absolute; inset: 0; box-shadow: 0 50px 200px rgba(70, 30, 60, .42), 0 12px 40px rgba(70, 30, 60, .3); background:
   radial-gradient(circle at 2400px 3770px, #fffbe6 0 700px, #ffe88f 1250px, #ffd23f 1690px, transparent 1700px),
   repeating-conic-gradient(from 3deg at 2400px 3770px, rgba(255, 246, 205, .42) 0 6deg, transparent 6deg 15deg),
   radial-gradient(circle at 2400px 3770px, #ff8f3a 1690px, #ff8a6b 2050px, #ec8fb6 2450px, #7fb0f5 2950px, #3b86f2 3600px); }
 #border { position: absolute; inset: 0; border: 170px solid var(--frame); pointer-events: none; }
 
+#spine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(60, 0, 20, .22), rgba(255, 255, 255, .2) 22px, transparent 60px, rgba(60, 0, 20, .14) 84px, rgba(255, 255, 255, .12) 104px, transparent 150px); }
+
 header { position: absolute; left: 170px; right: 170px; top: 170px; text-align: center; color: #fff; }
 #dateline { position: absolute; top: 52px; left: 0; right: 0; font-size: 84px; line-height: 1; font-weight: 500; }
 h1 { font: 400 1600px/1 Gloock, Georgia, serif; white-space: nowrap; position: absolute; left: 50%; top: 0; transform-origin: 0 0; }
 
-.clip { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: .42em; overflow: hidden; padding: var(--pad); color: var(--ink); background: rgba(255, 255, 255, var(--paper)); clip-path: var(--cut); font-size: var(--f); }
+.clip { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: .42em; overflow: hidden; padding: var(--pad); color: var(--ink); background: rgba(255, 255, 255, var(--paper)); clip-path: var(--cut); font-size: var(--f); cursor: zoom-in; transition: background-color .35s; }
+@media (hover: hover) { .clip:hover { background: rgba(255, 255, 255, .66); } }
+.clip.open { background: rgba(255, 255, 255, .86); cursor: auto; }
+.dragging .clip { cursor: grabbing; }
 .clip h2 { font: inherit; line-height: 1.02; text-wrap: balance; overflow-wrap: normal; }
 .clip p { font: 400 max(.36em, 15.5px)/1.32 Newsreader, Georgia, serif; max-width: 38em; text-wrap: pretty; }
 .clip a { font: 500 max(.26em, 13px)/1.3 "Libre Franklin", system-ui, sans-serif; color: inherit; text-underline-offset: .18em; text-decoration-thickness: .07em; align-self: flex-start; }

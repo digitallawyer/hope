@@ -1,6 +1,7 @@
 (() => {
   const W = 4800, H = 6400, B = 170;
-  const FIELD = { x: B, y: 1340, w: W - 2 * B, h: H - B - 1340 };
+  const FIELD = { x: B, y: 1410, w: W - 2 * B, h: H - B - 1410 };
+  const TITLE = { top: 345, bottom: 1345 }; // the letters sit clear of the dateline and the first row
   const INNER = { x: 640, y: 2150, w: 3520, h: 3220 };
   const HERO = { x: 1180, y: 2890, w: 2440, h: 1760 };
   
@@ -88,6 +89,8 @@
   const day = iso => { const [y, m, d] = iso.split('-').map(Number); return `${months[m - 1]} ${d}, ${y}`; };
   const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
 
+  const curly = s => s.replace(/(^|[\s(\[–—])'/g, '$1‘').replace(/'/g, '’').replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”').replace(/ - /g, ' – ');
+
   let lastFace = 0;
   for (const it of items) {
     const { box } = it, gap = 7, c = document.createElement('article');
@@ -99,10 +102,10 @@
     c.style.cssText = `left:${box.x + gap}px;top:${box.y + gap}px;width:${box.w - 2 * gap}px;height:${box.h - 2 * gap}px;` +
       `--pad:${Math.round(Math.max(20, small * .075))}px;--paper:${(.2 + rnd() * .24).toFixed(2)};` +
       `--cut:polygon(${n()}px ${n()}px,calc(100% - ${n()}px) ${n()}px,calc(100% - ${n()}px) calc(100% - ${n()}px),${n()}px calc(100% - ${n()}px))`;
-    const a = el('a', `${it.source}, ${day(it.date)}`);
+    const a = el('a', curly(`${it.source}, ${day(it.date)}`));
     a.href = it.url; a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('aria-label', `Read “${it.title}” at ${it.source}`);
-    c.append(el('h2', it.title), el('p', it.note), a);
+    c.append(el('h2', curly(it.title)), el('p', curly(it.note)), a);
     $('clips').append(c);
     it.el = c; c.item = it;
   }
@@ -118,11 +121,14 @@
       }
       c.style.setProperty('--f', lo * .97 + 'px');
     }
-    const h1 = document.querySelector('h1');
-    h1.style.transform = 'none';
-    const s = (W - 2 * B - 420) / h1.offsetWidth;
-    h1.style.transform = `scale(${s}) translateX(-50%)`;
-    h1.style.top = 215 - 1600 * s * .14 + 'px';
+    const h1 = document.querySelector('h1'), pen = document.createElement('canvas').getContext('2d');
+    pen.font = getComputedStyle(h1).font;
+    const ink = pen.measureText(h1.textContent), up = ink.actualBoundingBoxAscent, down = ink.actualBoundingBoxDescent;
+    const k = Math.min((TITLE.bottom - TITLE.top) / (up + down), (W - 2 * B - 300) / h1.offsetWidth);
+    // With line-height 1, the baseline sits half the leftover space below the font's ascent.
+    const line = 1600, base = (line - ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2 + ink.fontBoundingBoxAscent;
+    h1.style.transform = `scale(${k}) translateX(-50%)`;
+    h1.style.top = TITLE.bottom - B - (base + down) * k + 'px';
   };
 
   /* ---------- Zoom and pan ---------- */
@@ -146,7 +152,8 @@
     $('out').disabled = $('whole').disabled = view.k <= home * 1.001;
     $('in').disabled = view.k >= maxK() * .999;
   };
-  const land = () => { cancelAnimationFrame(flight); flight = 0; };
+  let opening = 0;
+  const land = () => { cancelAnimationFrame(flight); clearTimeout(opening); flight = 0; };
   const set = v => { land(); Object.assign(view, clamp(v)); draw(); };
 
   // Glide so the point under the middle of the screen moves evenly while the scale changes.
@@ -177,8 +184,9 @@
     return { k, x: innerWidth / 2 - (box.x + box.w / 2) * k, y: m.t + (innerHeight - m.t - m.b) / 2 - (box.y + box.h / 2) * k };
   };
   const seen = () => hint.classList.add('gone');
-  const open = it => { focused = it; seen(); fly(viewOf(it.box)); };
-  const leave = () => { focused = null; seen(); };
+  const focus = it => { focused?.el.classList.remove('open'); focused = it; it?.el.classList.add('open'); };
+  const open = it => { focus(it); seen(); fly(viewOf(it.box)); };
+  const leave = () => { focus(null); seen(); };
 
   const resize = () => {
     const m = bars(), atHome = view.k <= home * 1.001;
@@ -259,7 +267,10 @@
   const faces = ['400 40px Gloock', '400 40px "League Gothic"', '500 40px "Libre Franklin"', '800 40px "Libre Franklin"', '400 40px Newsreader', '600 40px Newsreader', '600 40px "Zilla Slab"'];
   const wait = ms => new Promise(r => setTimeout(r, ms));
   Promise.race([Promise.all(faces.map(f => document.fonts.load(f))), wait(3000)]).catch(() => {}).then(() => {
-    fit(); resize(); cover.classList.add('ready');
+    fit(); resize();
+    // Open close on the centre, then pull back to show what the picture is made of.
+    if (!calm.matches && !document.hidden) { set(viewOf(centre[0].box)); opening = setTimeout(() => fly(wholeView(), 1900), 900); }
+    cover.classList.add('ready');
     document.fonts.addEventListener('loadingdone', fit); // a slow connection can deliver fonts late
   });
 })();
