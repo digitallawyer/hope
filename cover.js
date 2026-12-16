@@ -106,7 +106,6 @@
     $('clips').append(c);
     it.el = c; c.item = it;
   }
-  $('dateline').append(el('span', 'The good news of 2026'), el('span', `${items.length} headlines`));
 
   // Largest type that fits each clipping.
   const fit = () => {
@@ -123,7 +122,7 @@
     h1.style.transform = 'none';
     const s = (W - 2 * B - 420) / h1.offsetWidth;
     h1.style.transform = `scale(${s}) translateX(-50%)`;
-    h1.style.top = 190 - 1600 * s * .14 + 'px';
+    h1.style.top = 215 - 1600 * s * .14 + 'px';
   };
 
   /* ---------- Zoom and pan ---------- */

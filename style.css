@@ -21,7 +21,7 @@ body { font-family: "Libre Franklin", system-ui, sans-serif; }
 #border { position: absolute; inset: 0; border: 170px solid var(--frame); pointer-events: none; }
 
 header { position: absolute; left: 170px; right: 170px; top: 170px; text-align: center; color: #fff; }
-#dateline { position: absolute; top: 60px; left: 90px; right: 90px; display: flex; justify-content: space-between; font-size: 78px; font-weight: 500; }
+#dateline { position: absolute; top: 52px; left: 0; right: 0; font-size: 84px; line-height: 1; font-weight: 500; }
 h1 { font: 400 1600px/1 Gloock, Georgia, serif; white-space: nowrap; position: absolute; left: 50%; top: 0; transform-origin: 0 0; }
 
 .clip { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: .42em; overflow: hidden; padding: var(--pad); color: var(--ink); background: rgba(255, 255, 255, var(--paper)); clip-path: var(--cut); font-size: var(--f); }
